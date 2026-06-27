@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outil de Traçabilité - FSSC 22000 v6</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-industry"></i>
+                <div>
+                    <h1>TRAÇABILITÉ</h1>
+                    <span>FSSC 22000 v6</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-link active" data-view="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tableau de Bord</span>
+                </a>
+                <a href="#traceability" class="nav-link" data-view="traceability">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Chaîne de Traçabilité</span>
+                </a>
+                <a href="#quality" class="nav-link" data-view="quality">
+                    <i class="fas fa-flask"></i>
+                    <span>Contrôle Qualité</span>
+                </a>
+                <a href="#haccp" class="nav-link" data-view="haccp">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>HACCP / CCP / OPRP</span>
+                </a>
+                <a href="#suppliers" class="nav-link" data-view="suppliers">
+                    <i class="fas fa-truck"></i>
+                    <span>Fournisseurs & Fraude</span>
+                </a>
+                <a href="#capa" class="nav-link" data-view="capa">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>CAPA & Non-Conformités</span>
+                </a>
+                
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-outline" onclick="app.exportAllData()">
+                    <i class="fas fa-download"></i> Exporter CSV
+                </button>
+                <button class="btn btn-outline" onclick="app.resetData()">
+                    <i class="fas fa-redo"></i> Réinitialiser Données
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="top-bar-info">
+                    <span class="badge badge-success"><i class="fas fa-check-circle"></i> Système Actif</span>
+                    <span id="currentDate"></span>
+                </div>
+            </header>
+            <div class="content-area" id="contentArea">
+                <!-- Views will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Container -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Titre</h3>
+                <button class="modal-close" onclick="app.closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/traceability.js"></script>
+    <script src="js/quality.js"></script>
+    <script src="js/haccp.js"></script>
+    <script src="js/suppliers.js"></script>
+    <script src="js/capa.js"></script>
+  
+    <script src="js/app.js"></script>
+</body>
+</html>
+
